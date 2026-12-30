@@ -75,11 +75,13 @@ def calculate_languages():
 
         for language, size in languages.items():
             totals[language] = totals.get(language, 0) + size
+    return totals, sum(
+        1 for repo in repositories
+        if not repo["fork"] and not repo["archived"]
+    )
 
-    return totals
 
-
-def generate_svg(languages):
+def generate_svg(languages, repo_count):
 
     if not languages:
         raise RuntimeError("Nenhuma linguagem encontrada.")
@@ -143,7 +145,7 @@ def generate_svg(languages):
     svg.append(
         f'<text x="30" y="{height - 15}" '
         f'fill="#8b949e" font-size="11">'
-        f'Baseado em {len(get_repositories())} repositórios consultados'
+        f'Baseado em {repo_count} repositórios analisados'
         f'</text>'
     )
 
@@ -156,8 +158,8 @@ def generate_svg(languages):
 if __name__ == "__main__":
     print("Buscando linguagens dos repositórios...")
 
-    data = calculate_languages()
+    data, repo_count = calculate_languages()
 
-    generate_svg(data)
+    generate_svg(data, repo_count)
 
     print("Gráfico gerado com sucesso!")
