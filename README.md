@@ -100,12 +100,10 @@ Tenho interesse especial em:
 ## 📊 GitHub Stats
 
 <div align="center">
-
-<img height="180em" src="https://github-readme-stats-sigma-five.vercel.app/api?username=jesbicaa&show_icons=true&theme=tokyonight"/>
-
-<img height="180em" src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=jesbicaa&layout=compact&theme=tokyonight"/>
-
+  <img height="180em" src="./profile-stats.svg" alt="Estatísticas do GitHub de jesbicaa"/>
+  <img height="180em" src="./top-langs.svg" alt="Linguagens mais usadas por jesbicaa"/>
 </div>
+
 ---
 
 ## 📫 Contato
