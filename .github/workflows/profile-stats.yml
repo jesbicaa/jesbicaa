@@ -10,9 +10,22 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: cicirello/user-statistician@v1
+
+      - name: Gerar Card de Estatísticas
+        uses: cicirello/user-statistician@v1
         with:
           colors: dark-dimmed
           image-file: profile-stats.svg
+          hide-keys: languages,languages-header,languages-bar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gerar Card de Linguagens Mais Usadas
+        uses: cicirello/user-statistician@v1
+        with:
+          colors: dark-dimmed
+          image-file: top-langs.svg
+          hide-keys: top-repos,repositories,contributions,activity,community,general
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
