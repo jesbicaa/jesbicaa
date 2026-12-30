@@ -97,13 +97,15 @@ Tenho interesse especial em:
 
 ---
 
-## 📊 GitHub Stats
+## 💻 Linguagens mais utilizadas
 
-<div align="center">
-  <img height="180em" src="./profile-stats.svg" alt="Estatísticas do GitHub de jesbicaa"/>
-  <img height="180em" src="./top-langs.svg" alt="Linguagens mais usadas por jesbicaa"/>
-</div>
-
+<p align="center">
+  <img
+    src="./top-langs.svg"
+    alt="Gráfico das linguagens mais utilizadas nos meus repositórios"
+    width="100%"
+  />
+</p>
 ---
 
 ## 📫 Contato
