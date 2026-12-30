@@ -1,0 +1,40 @@
+name: Gerar Cards de Estatísticas
+
+on:
+  schedule:
+    - cron: "0 */12 * * *" # Atualiza a cada 12 horas
+  workflow_dispatch:       # Permite rodar manualmente agora
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Card de Estatísticas
+        uses: cicirello/user-statistician@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          theme: dark
+          colors: "#0d1117,#58a6ff,#bc8cff,#c9d1d9,#1f6feb"
+          output-path: profile-stats.svg
+
+      - name: Card de Linguagens
+        uses: cicirello/user-statistician@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          mode: languages
+          theme: dark
+          colors: "#0d1117,#58a6ff,#bc8cff,#c9d1d9,#1f6feb"
+          output-path: top-langs.svg
+
+      - name: Salvar imagens no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add profile-stats.svg top-langs.svg
+          git commit -m "Atualiza gráficos do perfil" || exit 0
+          git push
