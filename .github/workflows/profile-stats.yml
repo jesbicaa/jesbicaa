@@ -1,31 +1,39 @@
-name: Gerar Cards de Estatísticas
+
+name: Atualizar Gráfico de Linguagens
+
 on:
   schedule:
     - cron: '0 */12 * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+
 jobs:
-  construir:
+  atualizar:
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Gerar Card de Estatísticas
-        uses: cicirello/user-statistician@v1
+      - name: Gerar gráfico de linguagens
+        uses: anuraghazra/github-readme-stats@master
         with:
-          colors: dark-dimmed
-          image-file: profile-stats.svg
-          hide-keys: languages,languages-header,languages-bar
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          username: ${{ github.repository_owner }}
+          show_icons: true
+          layout: compact
+          theme: dark
+          langs_count: 10
+          hide_progress: false
+          cache_seconds: 43200
+          output_path: top-langs.svg
 
-      - name: Gerar Card de Linguagens Mais Usadas
-        uses: cicirello/user-statistician@v1
+      - name: Salvar gráfico no repositório
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          colors: dark-dimmed
-          image-file: top-langs.svg
-          hide-keys: top-repos,repositories,contributions,activity,community,general
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+          commit_message: "Atualizar gráfico de linguagens"
+          file_pattern: top-langs.svg
