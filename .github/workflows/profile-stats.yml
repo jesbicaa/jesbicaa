@@ -1,38 +1,38 @@
 
-name: Atualizar Gráfico de Linguagens
+name: Atualizar Linguagens Mais Utilizadas
 
 on:
   schedule:
     - cron: '0 */12 * * *'
+
   workflow_dispatch:
+
   push:
     branches:
       - main
 
 jobs:
-  atualizar:
+  gerar-grafico:
     runs-on: ubuntu-latest
 
     permissions:
       contents: write
 
     steps:
-      - name: Checkout
+      - name: Baixar repositório
         uses: actions/checkout@v4
 
-      - name: Gerar gráfico de linguagens
-        uses: anuraghazra/github-readme-stats@master
+      - name: Configurar Python
+        uses: actions/setup-python@v5
         with:
-          username: ${{ github.repository_owner }}
-          show_icons: true
-          layout: compact
-          theme: dark
-          langs_count: 10
-          hide_progress: false
-          cache_seconds: 43200
-          output_path: top-langs.svg
+          python-version: '3.12'
 
-      - name: Salvar gráfico no repositório
+      - name: Executar análise das linguagens
+        run: python scripts/generate_top_languages.py
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+
+      - name: Salvar gráfico no GitHub
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Atualizar gráfico de linguagens"
