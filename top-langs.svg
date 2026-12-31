@@ -3,20 +3,20 @@
 <text x="30" y="42" fill="#f0f6fc" font-size="22" font-weight="bold">Linguagens mais utilizadas</text>
 <text x="30" y="85" fill="#e6edf3" font-size="15">HTML</text>
 <rect x="180" y="71" width="520" height="12" rx="6" fill="#30363d"/>
-<rect x="180" y="71" width="190.18" height="12" rx="6" fill="#3572A5"/>
+<rect x="180" y="71" width="190.16" height="12" rx="6" fill="#3572A5"/>
 <text x="730" y="85" fill="#c9d1d9" font-size="14">36.57%</text>
 <text x="30" y="133" fill="#e6edf3" font-size="15">Jupyter Notebook</text>
 <rect x="180" y="119" width="520" height="12" rx="6" fill="#30363d"/>
-<rect x="180" y="119" width="185.46" height="12" rx="6" fill="#F1E05A"/>
+<rect x="180" y="119" width="185.44" height="12" rx="6" fill="#F1E05A"/>
 <text x="730" y="133" fill="#c9d1d9" font-size="14">35.66%</text>
 <text x="30" y="181" fill="#e6edf3" font-size="15">Java</text>
 <rect x="180" y="167" width="520" height="12" rx="6" fill="#30363d"/>
-<rect x="180" y="167" width="62.09" height="12" rx="6" fill="#E34C26"/>
+<rect x="180" y="167" width="62.08" height="12" rx="6" fill="#E34C26"/>
 <text x="730" y="181" fill="#c9d1d9" font-size="14">11.94%</text>
 <text x="30" y="229" fill="#e6edf3" font-size="15">Python</text>
 <rect x="180" y="215" width="520" height="12" rx="6" fill="#30363d"/>
-<rect x="180" y="215" width="29.84" height="12" rx="6" fill="#563D7C"/>
-<text x="730" y="229" fill="#c9d1d9" font-size="14">5.74%</text>
+<rect x="180" y="215" width="29.89" height="12" rx="6" fill="#563D7C"/>
+<text x="730" y="229" fill="#c9d1d9" font-size="14">5.75%</text>
 <text x="30" y="277" fill="#e6edf3" font-size="15">CSS</text>
 <rect x="180" y="263" width="520" height="12" rx="6" fill="#30363d"/>
 <rect x="180" y="263" width="21.64" height="12" rx="6" fill="#2B7489"/>
